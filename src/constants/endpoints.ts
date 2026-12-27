@@ -195,7 +195,7 @@ export const endpoints = {
           method: 'get'
         },
         createChargeCard: {
-          route: '/v2/charge/card',
+          route: '/v1/charge/card',
           method: 'post'
         },
       },

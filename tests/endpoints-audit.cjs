@@ -2,7 +2,7 @@ const { createHash } = require('node:crypto');
 const { readFileSync } = require('node:fs');
 const ts = require('typescript');
 
-const EXPECTED_ENDPOINTS_HASH = '5cff58242cf1063bdb7ecc3ad3f1709f62d792851be9df271282de7f19f4c64e';
+const EXPECTED_ENDPOINTS_HASH = 'ed0281d73ab0b7a3b677ebe974590bc4ac2ff83f7533db4a3b3cce9c71b0f24a';
 const EXPECTED_PUBLIC_ENDPOINTS = 171;
 
 function property(object, name) {

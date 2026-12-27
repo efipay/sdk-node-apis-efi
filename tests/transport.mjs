@@ -92,7 +92,7 @@ test('routes path params, query params and body without leaking path params', as
     end_date: '2026-01-31',
     limit: 10,
   });
-  assert.equal(requests[4].url, 'https://cobrancas-h.api.efipay.com.br/v2/charge/card');
+  assert.equal(requests[4].url, 'https://cobrancas-h.api.efipay.com.br/v1/charge/card');
 });
 
 test('selects production and sandbox environments', async () => {
