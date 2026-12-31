@@ -34,7 +34,25 @@ export function computeCRC(value: string) {
 }
 
 function tlv(tag: string, value: string) {
+  // O tamanho de um campo TLV do BR Code tem 2 digitos: acima de 99 o
+  // payload sai malformado (ex.: "59100...") e nenhum parser o le.
+  if (value.length > 99) {
+    throw new Error(
+      `O campo ${tag} do BR Code excede 99 caracteres (recebido: ${value.length})`,
+    );
+  }
   return `${tag.padStart(2, '0')}${String(value.length).padStart(2, '0')}${value}`;
+}
+
+// Limites de tamanho do Manual do BR Code (Pix estatico). Este metodo nao
+// tem schema Zod exportado, entao a validacao precisa acontecer aqui:
+// sem ela, valores acima do limite eram emitidos em silencio.
+function assertMaxLength(field: string, value: string, max: number) {
+  if (value.length > max) {
+    throw new Error(
+      `O campo ${field} excede o limite de ${max} caracteres do BR Code (recebido: ${value.length})`,
+    );
+  }
 }
 
 export function buildPixPayload({
@@ -52,6 +70,10 @@ export function buildPixPayload({
   if (!chave) throw new Error('A chave PIX e obrigatoria');
   if (!merchantName) throw new Error('O nome do recebedor e obrigatorio');
   if (!merchantCity) throw new Error('A cidade do recebedor e obrigatoria');
+  assertMaxLength('merchantName', merchantName, 25);
+  assertMaxLength('merchantCity', merchantCity, 15);
+  if (!txid) throw new Error('O txid nao pode ser vazio');
+  assertMaxLength('txid', txid, 25);
 
   let payload = tlv('00', '01');
   if (oneTime) {
